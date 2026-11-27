@@ -4,6 +4,8 @@ import '../core/services/connectivity_service.dart';
 import '../core/services/supabase_service.dart';
 import '../features/auth/controllers/auth_controller.dart';
 import '../features/auth/presentation/pages/login_page.dart';
+import '../features/cash_flow/controllers/cash_flow_controller.dart';
+import '../features/cash_flow/data/cash_flow_repository.dart';
 import '../features/debts/controllers/debts_controller.dart';
 import '../features/debts/data/debts_repository.dart';
 import '../features/debts/presentation/pages/debt_detail_page.dart';
@@ -41,13 +43,19 @@ class AppPages {
         final supabase = Get.find<SupabaseService>();
         final connectivity = Get.find<ConnectivityService>();
 
-        Get.lazyPut(
-          () => DebtsController(DebtsRepository(supabase), connectivity),
-          fenix: true,
+        final debtsCtrl = Get.put(
+          DebtsController(DebtsRepository(supabase), connectivity),
         );
-        Get.lazyPut(
-          () => IncomesController(IncomesRepository(supabase), connectivity),
-          fenix: true,
+        final incomesCtrl = Get.put(
+          IncomesController(IncomesRepository(supabase), connectivity),
+        );
+        Get.put(
+          CashFlowController(
+            CashFlowRepository(supabase),
+            connectivity,
+            incomesCtrl,
+            debtsCtrl,
+          ),
         );
       }),
       page: () => const ShellPage(),
