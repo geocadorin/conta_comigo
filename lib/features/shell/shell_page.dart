@@ -4,6 +4,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/widgets/offline_status_banner.dart';
 import '../auth/controllers/auth_controller.dart';
 import '../debts/presentation/pages/debts_page.dart';
+import '../incomes/presentation/pages/incomes_page.dart';
 
 class ShellPage extends StatefulWidget {
   const ShellPage({super.key});
@@ -13,13 +14,13 @@ class ShellPage extends StatefulWidget {
 }
 
 class _ShellPageState extends State<ShellPage> {
-  int _currentIndex = 2; // Inicia em Dívidas neste Bloco 2 para facilitar seu teste
+  int _currentIndex = 1; // Inicia em Dívidas neste Bloco 2 para facilitar seu teste
 
   @override
   Widget build(BuildContext context) {
     final pages = <Widget>[
       const _PlaceholderTab(title: 'Início (Painel) — Bloco 4'),
-      const _PlaceholderTab(title: 'Entradas do Salão — Bloco 3'),
+      const IncomesPage(),
       const DebtsPage(),
       const _PlaceholderTab(title: 'Meu Caixa e Mais — Bloco 4'),
     ];

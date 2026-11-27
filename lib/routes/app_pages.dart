@@ -8,6 +8,10 @@ import '../features/debts/controllers/debts_controller.dart';
 import '../features/debts/data/debts_repository.dart';
 import '../features/debts/presentation/pages/debt_detail_page.dart';
 import '../features/debts/presentation/pages/debt_form_page.dart';
+import '../features/incomes/controllers/incomes_controller.dart';
+import '../features/incomes/data/incomes_repository.dart';
+import '../features/incomes/presentation/pages/income_form_page.dart';
+import '../features/incomes/presentation/pages/services_manage_page.dart';
 import '../features/shell/shell_page.dart';
 import 'app_routes.dart';
 
@@ -34,11 +38,15 @@ class AppPages {
       name: AppRoutes.shell,
       middlewares: [AuthMiddleware()],
       binding: BindingsBuilder(() {
+        final supabase = Get.find<SupabaseService>();
+        final connectivity = Get.find<ConnectivityService>();
+
         Get.lazyPut(
-          () => DebtsController(
-            DebtsRepository(Get.find<SupabaseService>()),
-            Get.find<ConnectivityService>(),
-          ),
+          () => DebtsController(DebtsRepository(supabase), connectivity),
+          fenix: true,
+        );
+        Get.lazyPut(
+          () => IncomesController(IncomesRepository(supabase), connectivity),
           fenix: true,
         );
       }),
@@ -53,6 +61,16 @@ class AppPages {
       name: AppRoutes.debtDetail,
       middlewares: [AuthMiddleware()],
       page: () => const DebtDetailPage(),
+    ),
+    GetPage(
+      name: AppRoutes.incomeForm,
+      middlewares: [AuthMiddleware()],
+      page: () => const IncomeFormPage(),
+    ),
+    GetPage(
+      name: AppRoutes.servicesManage,
+      middlewares: [AuthMiddleware()],
+      page: () => const ServicesManagePage(),
     ),
   ];
 }
